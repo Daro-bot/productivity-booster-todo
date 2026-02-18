@@ -1,0 +1,549 @@
+/* War Room 전용 스타일 - Tailwind 없이 순수 CSS */
+
+:root {
+  --war-room-bg: #0a0a0a;
+  --war-room-red: #ff3b3b;
+  --war-room-grid: rgba(255, 59, 59, 0.05);
+}
+
+/* 전역 리셋 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--war-room-bg);
+  color: #ffffff;
+  font-family: 'SF Mono', 'Monaco', 'Menlo', monospace;
+  overflow: hidden;
+}
+
+/* 그리드 배경 */
+.war-room-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(var(--war-room-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--war-room-grid) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ForcedInput 스타일 */
+.forced-input-container {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.forced-input-status {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  font-size: 0.75rem;
+  color: var(--war-room-red);
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.forced-input-main {
+  width: 100%;
+  max-width: 48rem;
+}
+
+.forced-input-title {
+  font-size: 3.75rem;
+  font-weight: 900;
+  margin-bottom: 5rem; /* 간격 더 증가 */
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  text-shadow: 0 0 30px rgba(255, 59, 59, 0.5);
+}
+
+.forced-input-description {
+  border-left: 4px solid var(--war-room-red);
+  padding-left: 2rem; /* 가로 간격 증가 */
+  margin-bottom: 6rem; /* 간격 더 증가 */
+}
+
+.forced-input-description p {
+  font-size: 1.125rem;
+  color: #d1d5db;
+  line-height: 1.75;
+  margin-bottom: 1.5rem; /* 간격 더 증가 */
+}
+
+.forced-input-description .hint {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+}
+
+.forced-input-form {
+  margin-bottom: 2.5rem; /* 간격 더 증가 */
+}
+
+.forced-input-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  letter-spacing: 2px;
+  margin-bottom: 2rem; /* 간격 더 증가 */
+  display: block;
+}
+
+.forced-input-field {
+  width: 100%;
+  background: rgba(255, 59, 59, 0.05);
+  border: 2px solid var(--war-room-red);
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 2rem; /* 가로/세로 패딩 증가 */
+  outline: none;
+  font-family: inherit;
+}
+
+.forced-input-field:focus {
+  box-shadow: 0 0 40px rgba(255, 59, 59, 0.2);
+}
+
+.forced-input-hint {
+  text-align: right;
+  font-size: 0.75rem;
+  color: #4b5563;
+  margin-top: 1.5rem; /* 간격 증가 */
+}
+
+/* Stats */
+.forced-input-stats {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  text-align: right;
+  font-size: 0.75rem;
+  color: #4b5563;
+  letter-spacing: 1px;
+}
+
+.forced-input-stats-item {
+  margin-bottom: 0.5rem;
+}
+
+.forced-input-stats-value {
+  color: var(--war-room-red);
+  font-weight: bold;
+}
+
+/* Pulse */
+.forced-input-pulse {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--war-room-red);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+}
+
+.pulse-text {
+  font-size: 0.75rem;
+  color: #4b5563;
+  letter-spacing: 1px;
+}
+
+/* BrainDump 스타일 */
+.brain-dump-container {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.brain-dump-content {
+  width: 100%;
+  max-width: 56rem;
+}
+
+.brain-dump-header {
+  margin-bottom: 5rem; /* 간격 더 증가 */
+}
+
+.brain-dump-badge {
+  font-size: 0.75rem;
+  color: var(--war-room-red);
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 2rem; /* 간격 더 증가 */
+}
+
+.brain-dump-title {
+  font-size: 1.875rem;
+  font-weight: 900;
+  margin-bottom: 2rem; /* 간격 더 증가 */
+  line-height: 1.4; /* 제목이 길어질 것을 대비 */
+}
+
+.brain-dump-subtitle {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  line-height: 1.6; /* 가독성 향상 */
+}
+
+.brain-dump-tasks {
+  margin-bottom: 4rem; /* 간격 더 증가 */
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 1rem; /* 스크롤바 여백 */
+}
+
+.brain-dump-task {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #1f2937;
+  padding: 2rem; /* 가로/세로 패딩 증가 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem; /* 간격 더 증가 */
+  transition: border-color 0.2s;
+}
+
+.brain-dump-task:hover {
+  border-color: #374151;
+}
+
+.brain-dump-task-content {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem; /* 가로 간격 증가 */
+}
+
+.brain-dump-task-icon {
+  color: var(--war-room-red);
+}
+
+.brain-dump-task-text {
+  color: white;
+}
+
+.brain-dump-task-text.primary {
+  font-weight: bold;
+  color: var(--war-room-red);
+}
+
+.brain-dump-task-delete {
+  opacity: 0;
+  color: #6b7280;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.brain-dump-task:hover .brain-dump-task-delete {
+  opacity: 1;
+}
+
+.brain-dump-task-delete:hover {
+  color: #ef4444;
+}
+
+.brain-dump-input-container {
+  margin-bottom: 4rem; /* 간격 더 증가 */
+}
+
+.brain-dump-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #1f2937;
+  color: white;
+  padding: 1.75rem; /* 가로/세로 패딩 증가 */
+  outline: none;
+  font-family: inherit;
+  font-size: 1rem; /* 폰트 크기 명시 */
+  transition: border-color 0.2s;
+}
+
+.brain-dump-input:focus {
+  border-color: var(--war-room-red);
+}
+
+.brain-dump-input-hint {
+  font-size: 0.75rem;
+  color: #4b5563;
+  margin-top: 1.5rem; /* 간격 더 증가 */
+}
+
+.brain-dump-button {
+  width: 100%;
+  background: var(--war-room-red);
+  color: white;
+  font-weight: bold;
+  padding: 1.75rem 2rem; /* 가로/세로 패딩 더 증가 */
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.brain-dump-button:hover {
+  background: #ff5252;
+}
+
+.brain-dump-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* TaskTriage 스타일 */
+.task-triage-container {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 2rem;
+}
+
+.task-triage-content {
+  width: 100%;
+  max-width: 80rem;
+}
+
+.task-triage-header {
+  margin-bottom: 5rem;
+}
+
+.task-triage-badge {
+  font-size: 0.75rem;
+  color: var(--war-room-red);
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+.task-triage-title {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 2rem;
+}
+
+.task-triage-subtitle {
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+.task-triage-zones {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* 곱하기 존 */
+.multiply-zone {
+  background: rgba(255, 59, 59, 0.1);
+  border: 2px solid var(--war-room-red);
+  padding: 3rem;
+  min-height: 400px;
+}
+
+.multiply-zone-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.multiply-zone-icon {
+  font-size: 2rem;
+}
+
+.multiply-zone-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--war-room-red);
+}
+
+.multiply-zone-description {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-left: 0.5rem;
+}
+
+.multiply-zone-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.multiply-task-card {
+  background: var(--war-room-red);
+  color: white;
+  padding: 2rem 2.5rem;
+  font-size: 1.125rem;
+  font-weight: bold;
+  cursor: move;
+  transition: all 0.2s;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.multiply-task-card:hover {
+  background: #ff5252;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255, 59, 59, 0.4);
+}
+
+.multiply-drop-placeholder {
+  border: 2px dashed var(--war-room-red);
+  padding: 2rem;
+  text-align: center;
+  color: #6b7280;
+  background: rgba(255, 59, 59, 0.05);
+}
+
+/* 더하기 존 - 초록색 */
+.add-zone {
+  background: rgba(16, 185, 129, 0.1);
+  border: 2px solid #10b981;
+  padding: 3rem;
+  min-height: 200px;
+}
+
+.add-zone-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.add-zone-icon {
+  font-size: 2rem;
+}
+
+.add-zone-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #10b981;
+}
+
+.add-zone-description {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-left: 0.5rem;
+}
+
+.add-zone-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.add-task-card {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid #059669;
+  color: white;
+  padding: 1.75rem 2rem;
+  cursor: move;
+  transition: all 0.2s;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.add-task-card:hover {
+  background: rgba(16, 185, 129, 0.3);
+  border-color: #10b981;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+}
+
+.add-zone-empty {
+  text-align: center;
+  color: #4b5563;
+  padding: 2.5rem;
+}
+
+/* 업무 개시 버튼 - 세련된 스타일 */
+.start-operation-button {
+  width: 100%;
+  margin-top: 4rem;
+  background: linear-gradient(135deg, var(--war-room-red) 0%, #ff5252 100%);
+  color: white;
+  font-weight: bold;
+  padding: 2rem 3rem;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(255, 59, 59, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.start-operation-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.start-operation-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.start-operation-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 59, 59, 0.6);
+}
+
+.start-operation-button:active {
+  transform: translateY(-1px);
+}

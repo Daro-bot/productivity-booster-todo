@@ -1,0 +1,35 @@
+
+> temp-next@0.1.0 dev
+> next dev
+
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/rosiepark/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /Users/rosiepark/Documents/course-materials/productivity-booster/package-lock.json
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.219.165:3000
+
+✓ Starting...
+✓ Ready in 2.1s
+ GET / 200 in 1157ms (compile: 1019ms, render: 138ms)
+ GET / 200 in 160ms (compile: 31ms, render: 129ms)
+ GET / 404 in 337ms (compile: 272ms, render: 65ms)
+ GET / 200 in 70ms (compile: 10ms, render: 60ms)
+✓ Compiled in 139ms
+✓ Compiled in 55ms
+✓ Compiled in 66ms
+ GET / 200 in 161ms (compile: 67ms, render: 94ms)
+ GET / 200 in 42ms (compile: 10ms, render: 32ms)
+✓ Compiled in 128ms
+✓ Compiled in 130ms
+✓ Compiled in 35ms
+✓ Compiled in 29ms
+✓ Compiled in 44ms
+✓ Compiled in 39ms
+✓ Compiled in 45ms
+ GET / 200 in 273ms (compile: 154ms, render: 119ms)
+ GET / 200 in 79ms (compile: 27ms, render: 52ms)

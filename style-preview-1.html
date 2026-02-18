@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style 1: 극한의 미니멀 (Ruthless Minimalism)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000000;
+            color: #FFFFFF;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .main-question {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .sub-question {
+            font-size: 14px;
+            color: #888888;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #FFFFFF;
+            color: #FFFFFF;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            width: 100%;
+            max-width: 600px;
+            padding: 10px 0;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #444444;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: #FFFFFF;
+            animation: blink 1s infinite;
+            margin-left: 5px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 10px;
+            color: #333333;
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-question">대표님, 출근하셨습니까?</div>
+    <div class="sub-question">오늘 회사의 운명을 바꿀 '곱하기 업무(✖️)' 딱 한 가지만 적으세요.</div>
+    <input type="text" placeholder="여기에 입력하세요..." autofocus>
+    <div class="cursor"></div>
+
+    <div class="footer">PRODUCTIVITY BOOSTER v1.0</div>
+</body>
+</html>

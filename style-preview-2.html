@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style 2: 터미널 스타일 (Terminal Vibe)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Monaco', 'Menlo', monospace;
+            background: #0D1117;
+            color: #00FF00;
+            height: 100vh;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            font-size: 12px;
+            color: #58A6FF;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #30363D;
+            padding-bottom: 10px;
+        }
+
+        .prompt-line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .prompt-symbol {
+            color: #FF6B6B;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .question {
+            font-size: 16px;
+            color: #00FF00;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .input-line {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .input-symbol {
+            color: #FFD700;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            color: #FFFFFF;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 16px;
+            width: 100%;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #30363D;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 18px;
+            background: #00FF00;
+            animation: blink 1s step-end infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .status-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #161B22;
+            padding: 10px 20px;
+            font-size: 11px;
+            color: #58A6FF;
+            border-top: 1px solid #30363D;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal-header">
+        productivity-booster@v1.0 ~ % session_start
+    </div>
+
+    <div class="prompt-line">
+        <span class="prompt-symbol">></span>
+        <div class="question">
+            [SYSTEM] 대표님, 출근하셨습니까?<br>
+            [SYSTEM] 오늘 회사의 운명을 바꿀 '곱하기 업무(✖️)' 딱 한 가지만 적으세요.
+        </div>
+    </div>
+
+    <div class="input-line">
+        <span class="input-symbol">$</span>
+        <input type="text" placeholder="task_input..." autofocus>
+        <div class="cursor"></div>
+    </div>
+
+    <div class="status-bar">
+        [AWAITING INPUT] | SESSION: 2026-02-18 | MODE: RUTHLESS
+    </div>
+</body>
+</html>

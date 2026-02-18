@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style 4: 전쟁 본부 (War Room)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            background: #0A0A0A;
+            color: #FFFFFF;
+            height: 100vh;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(255, 59, 59, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 59, 59, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .status-line {
+            font-size: 11px;
+            color: #FF3B3B;
+            margin-bottom: 8px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .mission-brief {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 16px;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            text-shadow: 0 0 30px rgba(255, 59, 59, 0.5);
+        }
+
+        .objective {
+            font-size: 16px;
+            color: #CCCCCC;
+            margin-bottom: 60px;
+            max-width: 600px;
+            line-height: 1.6;
+            border-left: 3px solid #FF3B3B;
+            padding-left: 20px;
+        }
+
+        .input-zone {
+            position: relative;
+        }
+
+        .input-label {
+            font-size: 12px;
+            color: #999999;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        input {
+            background: rgba(255, 59, 59, 0.05);
+            border: 2px solid #FF3B3B;
+            color: #FFFFFF;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 24px;
+            font-weight: bold;
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            outline: none;
+            box-shadow: 0 0 40px rgba(255, 59, 59, 0.2);
+        }
+
+        input::placeholder {
+            color: #333333;
+        }
+
+        .stats {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            text-align: right;
+            font-size: 11px;
+            color: #666666;
+            letter-spacing: 1px;
+        }
+
+        .stat-item {
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            color: #FF3B3B;
+            font-weight: bold;
+        }
+
+        .pulse {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            width: 8px;
+            height: 8px;
+            background: #FF3B3B;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+
+        .system-msg {
+            position: absolute;
+            bottom: 30px;
+            left: 50px;
+            font-size: 11px;
+            color: #666666;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        <div class="status-line">[ SYSTEM ACTIVE ]</div>
+        <div class="mission-brief">대표님, 출근하셨습니까?</div>
+        <div class="objective">
+            오늘 회사의 운명을 바꿀 '곱하기 업무(✖️)' 딱 한 가지만 적으세요.<br>
+            이것을 입력하기 전까지 다른 모든 기능은 잠겨 있습니다.
+        </div>
+
+        <div class="input-zone">
+            <div class="input-label">[ MULTIPLY TASK INPUT ]</div>
+            <input type="text" placeholder="ENTER YOUR MISSION..." autofocus>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-item">DATE: <span class="stat-value">2026.02.18</span></div>
+        <div class="stat-item">MODE: <span class="stat-value">RUTHLESS</span></div>
+        <div class="stat-item">STATUS: <span class="stat-value">AWAITING</span></div>
+    </div>
+
+    <div class="pulse"></div>
+    <div class="system-msg">SYSTEM ONLINE - AWAITING INPUT</div>
+</body>
+</html>

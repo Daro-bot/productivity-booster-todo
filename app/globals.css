@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --war-room-bg: #0a0a0a;
+  --war-room-red: #ff3b3b;
+  --war-room-grid: rgba(255, 59, 59, 0.05);
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* html과 body만 리셋 */
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--war-room-bg);
+  color: var(--foreground);
+  font-family: var(--font-mono), 'Monaco', 'Menlo', monospace;
+  /* overflow: hidden 제거 - 스크롤 가능하도록 */
+}
+
+/* 전쟁 본부 그리드 배경 */
+.war-room-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(var(--war-room-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--war-room-grid) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 붉은 글로우 효과 */
+.red-glow {
+  text-shadow: 0 0 30px rgba(255, 59, 59, 0.5);
+}
+
+/* 펄스 애니메이션 */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* 그라데이션 애니메이션 */
+@keyframes gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+.gradient-border {
+  background: linear-gradient(90deg, #ff3b3b, #ffd700, #ff3b3b);
+  background-size: 200% 100%;
+  animation: gradient 3s linear infinite;
+}
+
+/* 타이핑 커서 */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s infinite;
+}
+
+/* 영수증 스타일 */
+.receipt-style {
+  font-family: 'Courier New', monospace;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
